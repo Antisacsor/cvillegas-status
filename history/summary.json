@@ -10,11 +10,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 535,
-    "timeDay": 106,
-    "timeWeek": 526,
-    "timeMonth": 535,
-    "timeYear": 535,
+    "time": 536,
+    "timeDay": 335,
+    "timeWeek": 561,
+    "timeMonth": 536,
+    "timeYear": 536,
     "dailyMinutesDown": {}
   },
   {
@@ -28,11 +28,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "99.77%",
     "uptimeYear": "99.77%",
-    "time": 243,
-    "timeDay": 116,
-    "timeWeek": 244,
-    "timeMonth": 243,
-    "timeYear": 243,
+    "time": 239,
+    "timeDay": 122,
+    "timeWeek": 241,
+    "timeMonth": 239,
+    "timeYear": 239,
     "dailyMinutesDown": {
       "2026-11-15": 82
     }
@@ -48,11 +48,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "99.78%",
     "uptimeYear": "99.78%",
-    "time": 236,
-    "timeDay": 122,
-    "timeWeek": 245,
-    "timeMonth": 236,
-    "timeYear": 236,
+    "time": 235,
+    "timeDay": 156,
+    "timeWeek": 253,
+    "timeMonth": 235,
+    "timeYear": 235,
     "dailyMinutesDown": {
       "2026-11-15": 77
     }
@@ -63,16 +63,16 @@
     "icon": "https://icons.duckduckgo.com/ip3/middle-end.carminavillegas.com.ico",
     "slug": "datos",
     "status": "up",
-    "uptime": "99.79%",
+    "uptime": "99.80%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.79%",
-    "uptimeYear": "99.79%",
-    "time": 588,
-    "timeDay": 44,
-    "timeWeek": 599,
-    "timeMonth": 588,
-    "timeYear": 588,
+    "uptimeMonth": "99.80%",
+    "uptimeYear": "99.80%",
+    "time": 583,
+    "timeDay": 245,
+    "timeWeek": 572,
+    "timeMonth": 583,
+    "timeYear": 583,
     "dailyMinutesDown": {
       "2026-11-15": 72
     }
@@ -89,8 +89,8 @@
     "uptimeMonth": "99.81%",
     "uptimeYear": "99.81%",
     "time": 193,
-    "timeDay": 46,
-    "timeWeek": 182,
+    "timeDay": 118,
+    "timeWeek": 187,
     "timeMonth": 193,
     "timeYear": 193,
     "dailyMinutesDown": {
