@@ -22,19 +22,20 @@
     "url": "https://middle-end.carminavillegas.com/health",
     "icon": "https://icons.duckduckgo.com/ip3/middle-end.carminavillegas.com.ico",
     "slug": "api-formularios",
-    "status": "up",
-    "uptime": "99.82%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.81%",
-    "uptimeYear": "99.82%",
+    "status": "down",
+    "uptime": "99.78%",
+    "uptimeDay": "98.97%",
+    "uptimeWeek": "99.85%",
+    "uptimeMonth": "99.78%",
+    "uptimeYear": "99.78%",
     "time": 236,
     "timeDay": 271,
     "timeWeek": 199,
     "timeMonth": 239,
     "timeYear": 236,
     "dailyMinutesDown": {
-      "2026-11-15": 82
+      "2026-11-15": 82,
+      "2026-12-10": 15
     }
   },
   {
@@ -42,19 +43,20 @@
     "url": "https://middle-end.www.carminavillegas.com/health",
     "icon": "https://icons.duckduckgo.com/ip3/middle-end.www.carminavillegas.com.ico",
     "slug": "api-wishlist",
-    "status": "up",
-    "uptime": "99.83%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.82%",
-    "uptimeYear": "99.83%",
+    "status": "down",
+    "uptime": "99.81%",
+    "uptimeDay": "99.31%",
+    "uptimeWeek": "99.90%",
+    "uptimeMonth": "99.80%",
+    "uptimeYear": "99.81%",
     "time": 232,
     "timeDay": 295,
     "timeWeek": 205,
     "timeMonth": 233,
     "timeYear": 232,
     "dailyMinutesDown": {
-      "2026-11-15": 77
+      "2026-11-15": 77,
+      "2026-12-10": 10
     }
   },
   {
@@ -62,19 +64,20 @@
     "url": "https://middle-end.carminavillegas.com/health/deep",
     "icon": "https://icons.duckduckgo.com/ip3/middle-end.carminavillegas.com.ico",
     "slug": "datos",
-    "status": "up",
-    "uptime": "99.84%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.84%",
-    "uptimeYear": "99.84%",
+    "status": "down",
+    "uptime": "99.83%",
+    "uptimeDay": "99.65%",
+    "uptimeWeek": "99.95%",
+    "uptimeMonth": "99.82%",
+    "uptimeYear": "99.83%",
     "time": 588,
     "timeDay": 814,
     "timeWeek": 522,
     "timeMonth": 606,
     "timeYear": 588,
     "dailyMinutesDown": {
-      "2026-11-15": 72
+      "2026-11-15": 72,
+      "2026-12-10": 5
     }
   },
   {
@@ -82,9 +85,9 @@
     "url": "https://middle-end.carminavillegas.com/health/deep",
     "icon": "https://icons.duckduckgo.com/ip3/middle-end.carminavillegas.com.ico",
     "slug": "captcha",
-    "status": "up",
+    "status": "down",
     "uptime": "99.85%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.99%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "99.85%",
     "uptimeYear": "99.85%",
@@ -94,7 +97,8 @@
     "timeMonth": 194,
     "timeYear": 189,
     "dailyMinutesDown": {
-      "2026-11-15": 67
+      "2026-11-15": 67,
+      "2026-12-10": 0
     }
   }
 ]
