@@ -1,0 +1,19 @@
+# Diagnóstico temporal: cada 5 min comprueba el middle-end desde el runner y, si falla, registra
+# DNS, TCP a la IP, TLS/HTTP y traceroute para ubicar dónde mueren los paquetes.
+# Buscar en los logs la marca DIAG_FAIL. Desactivar cuando se encuentre la causa.
+name: Diag Network
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    name: Diagnóstico de red
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Probar middle-end
+        run: bash scripts/diag-network.sh | tee -a "$GITHUB_STEP_SUMMARY"
