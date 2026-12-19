@@ -1,4 +1,4 @@
-# Diagnóstico temporal: cada 5 min comprueba el middle-end desde el runner y, si falla, registra
+# Diagnóstico temporal: al terminar Uptime CI (y por cron) comprueba el middle-end desde el runner y, si falla, registra
 # DNS, TCP a la IP, TLS/HTTP y traceroute para ubicar dónde mueren los paquetes.
 # Buscar en los logs la marca DIAG_FAIL. Desactivar cuando se encuentre la causa.
 name: Diag Network
@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  # Se dispara al terminar cada ejecución de Upptime: si hubo un corte, sigue en curso
+  # (los cron de GitHub corren cada varias horas y casi nunca coinciden con el corte).
+  workflow_run:
+    workflows: ["Uptime CI"]
+    types: [completed]
 permissions:
   contents: read
 jobs:

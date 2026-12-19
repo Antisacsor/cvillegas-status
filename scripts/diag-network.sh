@@ -26,6 +26,11 @@ echo "--- DNS dns.site5.com:  $(dig +short +time=3 +tries=1 @dns.site5.com "$HOS
 for p in 443 80; do
   if timeout 8 bash -c "exec 3<>/dev/tcp/$IP/$p" 2>/dev/null; then echo "--- TCP $IP:$p  ABRE"; else echo "--- TCP $IP:$p  TIMEOUT/CERRADO"; fi
 done
+echo "--- reintentos TCP/443 cada 5 s (30 s):"
+for i in 1 2 3 4 5 6; do
+  if timeout 5 bash -c "exec 3<>/dev/tcp/$IP/443" 2>/dev/null; then r=ABRE; else r=FALLA; fi
+  echo "    $(date -u +%T) $r"; sleep 5
+done
 echo "--- HTTP por IP :80:    $(T=8 probe "http://$IP/")"
 echo "--- HTTPS por IP+SNI:   $(T=8 probe --resolve "$HOST:443:$IP" "https://$HOST/health")"
 if [ -n "$GITHUB_ACTIONS" ]; then
