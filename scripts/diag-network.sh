@@ -37,5 +37,6 @@ if [ -n "$GITHUB_ACTIONS" ]; then
   sudo apt-get install -y -qq traceroute mtr-tiny >/dev/null 2>&1
   echo "--- traceroute TCP/443:"; sudo traceroute -T -p 443 -n -w 2 -q 1 -m 18 "$IP" 2>&1 | tail -20
   echo "--- mtr TCP/443:";        sudo mtr -r -c 5 -T -P 443 -n "$IP" 2>&1 | tail -20
+  echo "--- mtr TCP/80:";         sudo mtr -r -c 5 -T -P 80 -n "$IP" 2>&1 | tail -20
 fi
 exit 0
