@@ -47,6 +47,11 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+      - name: Registrar IP pública del runner y alcance al VPS
+        shell: bash
+        run: |
+          echo "runner_public_ip=$(curl -s -m 5 https://api.ipify.org || echo ?) host=$(hostname)"
+          if timeout 8 bash -c "exec 3<>/dev/tcp/2.24.206.171/443" 2>/dev/null; then echo "tcp_2.24.206.171:443=ABRE"; else echo "tcp_2.24.206.171:443=FALLA"; fi
       - name: Check endpoint status
         uses: upptime/uptime-monitor@v1.46.5
         with:
