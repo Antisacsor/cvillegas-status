@@ -21,6 +21,11 @@ on:
   repository_dispatch:
     types: [response_time]
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: Intento (reintentos en otro runner si este no alcanza el VPS)
+        required: false
+        default: '1'
 concurrency:
   group: ${{ github.repository }}-${{ github.head_ref || github.ref_name }}-upptime
   cancel-in-progress: false
@@ -48,11 +53,27 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Registrar IP pública del runner y alcance al VPS
+        id: probe
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
         run: |
-          echo "runner_public_ip=$(curl -s -m 5 https://api.ipify.org || echo ?) host=$(hostname)"
-          if timeout 8 bash -c "exec 3<>/dev/tcp/2.24.206.171/443" 2>/dev/null; then echo "tcp_2.24.206.171:443=ABRE"; else echo "tcp_2.24.206.171:443=FALLA"; fi
+          echo "runner_public_ip=$(curl -s -m 5 https://api.ipify.org || echo ?) host=$(hostname) attempt=$ATTEMPT"
+          if timeout 8 bash -c "exec 3<>/dev/tcp/2.24.206.171/443" 2>/dev/null; then
+            echo "tcp_2.24.206.171:443=ABRE"
+          else
+            echo "tcp_2.24.206.171:443=FALLA"
+            # Este runner no llega al VPS (fallo de ruta del runner, no del servicio):
+            # se descarta y se relanza en otro runner. A la 3.ª vez se mide igualmente.
+            if [ "$ATTEMPT" -lt 3 ]; then
+              echo "Runner descartado; relanzando en otro runner (intento $((ATTEMPT+1))/3)"
+              gh workflow run response-time.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}" -f attempt=$((ATTEMPT+1))
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - name: Update response time
+        if: ${{ steps.probe.outputs.skip != 'true' }}
         uses: upptime/uptime-monitor@v1.46.5
         with:
           command: "response-time"
